@@ -1,0 +1,226 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #0d1117;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#game-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+#ui-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none; /* Let clicks pass through unless on specific UI elements */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.panel {
+  background: rgba(20, 25, 35, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #fff;
+  padding: 15px;
+  pointer-events: auto; /* Re-enable clicks for panels */
+  margin: 10px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.panel h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.separator {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 10px 0;
+}
+
+#loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+#stats-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 200px;
+}
+
+#minimap-container {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 5px; /* Tighter padding for map */
+}
+#minimap {
+  background-color: #000;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  image-rendering: pixelated;
+}
+
+#controls-panel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#commander-dashboard {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  font-weight: bold;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.stat-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stat-group .label {
+  color: #ffcc00;
+  font-size: 0.8rem;
+}
+
+#unit-inspector {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 100px;
+  padding: 10px;
+}
+
+.inspector-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.hp-bar-container {
+  width: 100%;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+#ins-hp-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff3333, #ff6666);
+  transition: width 0.3s ease;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-size: 0.8rem;
+  gap: 5px;
+}
+
+#game-over-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  animation: fadeIn 0.5s forwards;
+  pointer-events: auto; /* Ensure events pass through */
+}
+
+#game-over-content {
+  text-align: center;
+  color: white;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  pointer-events: none; /* Let clicks reach the button below if any, but wait... */
+}
+
+#game-over-content * {
+  pointer-events: auto; /* Buttons etc inside must be clickable */
+}
+
+#game-over-title {
+  font-size: 5rem;
+  letter-spacing: 1rem;
+  margin: 0;
+  background: linear-gradient(180deg, #fff, #aaa);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#game-over-subtitle {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  color: #ffcc00;
+}
+
+#restart-btn {
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  letter-spacing: 0.2rem;
+  background: transparent;
+  color: white;
+  border: 1px solid white;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+#restart-btn:hover {
+  background: white;
+  color: black;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

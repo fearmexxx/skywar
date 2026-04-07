@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Combined Arms Arena 3D</title>
+  </head>
+  <body>
+    <div id="game-container"></div>
+    <div id="ui-container">
+      <div id="loading" class="panel">Loading Battlefield...</div>
+      
+      <!-- Top Left: Stats Panel -->
+      <div id="stats-panel" class="panel hidden">
+        <h3>Team Statistics</h3>
+        <div id="team0-stats" style="color: #ff5555;">Red Team: 0 units</div>
+        <div id="team1-stats" style="color: #5555ff;">Blue Team: 0 units</div>
+        <div class="separator"></div>
+        <div id="fps-display">FPS: 0</div>
+      </div>
+
+      <!-- Bottom right: Minimap -->
+      <div id="minimap-container" class="panel hidden">
+        <canvas id="minimap" width="200" height="200"></canvas>
+      </div>
+
+      <!-- Bottom left: Controls -->
+      <div id="controls-panel" class="panel hidden">
+        <label for="speedSlider">Game Speed: <span id="speedValue">1x</span></label>
+        <input type="range" id="speedSlider" min="0.5" max="5.0" step="0.5" value="1.0">
+      </div>
+
+      <!-- Top Center: Commander Dashboard -->
+      <div id="commander-dashboard" class="panel hidden">
+        <div class="stat-group">
+          <span class="label">GOLD:</span> <span id="player-gold">0</span>
+        </div>
+        <div class="stat-group">
+          <span class="label">KILLS:</span> <span id="player-kills">0</span>
+        </div>
+      </div>
+
+      <!-- Bottom Center: Unit Inspector -->
+      <div id="unit-inspector" class="panel hidden">
+        <div id="inspector-content">
+          <div class="inspector-header">
+            <span id="ins-type">UNIT TYPE</span>
+            <span id="ins-level">LVL 1</span>
+          </div>
+          <div class="hp-bar-container"><div id="ins-hp-fill"></div></div>
+          <div class="stat-grid">
+            <div>ATK: <span id="ins-atk">0-0</span></div>
+            <div>ARMOR: <span id="ins-arm">0</span></div>
+            <div>XP: <span id="ins-xp">0/100</span></div>
+          </div>
+        </div>
+      </div>
+    </div> <!-- End of ui-container -->
+
+    <!-- Game Over Overlay -->
+    <div id="game-over-overlay" class="hidden">
+      <div id="game-over-content">
+        <h1 id="game-over-title">GAME OVER</h1>
+        <p id="game-over-subtitle">BLUE TEAM DESTROYED</p>
+        <button id="restart-btn">PLAY AGAIN</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
